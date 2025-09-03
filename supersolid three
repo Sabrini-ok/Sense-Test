@@ -1,0 +1,308 @@
+(()=>{CustomEase.create("ease-primary","0.87, 0, 0.13, 1");CustomEase.create("ease-secondary","0.16, 1, 0.35, 1");CustomEase.create("ease-fade","0.76, 0, 0.24, 1");CustomEase.create("ease-preloader","0.25, 1, 0.5, 1");var B,o,$c=500,Pc=0.25,p=0.4,u=0.75,T=1,s=1.5,I=0.055;function cc(){return window.matchMedia("(max-width: 767px)").matches}function jc(){return window.matchMedia("(max-width: 991px)").matches}var Kc=jc(),e=cc(),a=gsap.matchMedia();Tc();function Mc(){kc(),xc(),hc(),Dc(),bc(),Bc(),Lc(),Vc(),Sc()}function yc(){let c=gsap.timeline();return c.set([".transition_top",".transition_bottom",".transition_container",".transition_screen"],{willChange:"transform"},0),c.set(".transition_container",{yPercent:100},0).set(".transition_top",{scaleY:0},0).set(".transition_screen",{backgroundColor:"rgba(28, 28, 28, 0)"},0),c.to(".transition_top",{scaleY:1,ease:"ease-secondary",duration:T}).to(".transition_container",{yPercent:0,ease:"ease-preloader",duration:T},"<").to(".transition_bottom",{scaleY:1,ease:"ease-secondary"},"<").to(".transition_screen",{ease:"ease-secondary",backgroundColor:"rgba(28, 28, 28, 1)",duration:p},"<"),c.set([".transition_top",".transition_bottom",".transition_container",".transition_screen"],{willChange:"auto"}),c.then()}function Qc(){document.body.removeAttribute("data-lenis-prevent"),document.body.classList.remove("overflow-hidden");let c=document.querySelectorAll("[data-split-animation][data-split-text]");if(c.length)c.forEach((C)=>{let q=gsap.timeline(),k=C.textSplit;if(!k)return;q.from(k.lines,{yPercent:120,rotate:0.001,ease:"ease-secondary",duration:u,stagger:0.0825})});if(document.querySelector(".navbar_wrap"))gsap.timeline().from(".navbar_wrap",{opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T});if(document.querySelector(".hero_home_wrap")){let C=gsap.timeline(),q=document.querySelector(".hero_home_wrap"),k=q.querySelector(".hero_home_bottom"),J=q.querySelector(".g_btn_wrap"),w=q.querySelector(".hero_home_webgl");C.from(w,{rotationY:24,rotationX:-48,rotationZ:3,y:100,x:100,scale:0.8,ease:"ease-preloader",duration:s}),C.from(".hero_home_webgl",{opacity:0,ease:"ease-preloader",duration:T},"<"),C.from(q.querySelectorAll(".lines-split"),{yPercent:60,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I},0.5),C.from(J,{yPercent:60,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I},0.6),C.from(k,{opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T},0.8)}if(document.querySelector(".hero_works_wrap"))gsap.timeline().from(".hero_works_header",{yPercent:60,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T}).from(".works_home_contain",{y:20,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T},0.4).from(".works-list_works_link",{yPercent:60,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I-0.01},"<");if(document.querySelector(".hero_about_wrap")){let C=gsap.timeline(),q=document.querySelector(".hero_about_wrap"),k=q.querySelector(".hero_about_cover_wrap"),J=q.querySelectorAll(".lines-split");C.from(J,{yPercent:60,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I},0.2).from("[data-about-bottom]",{yPercent:60,opacity:0,ease:"ease-secondary",duration:T,stagger:I},"-=0.5"),C.to(".hero_about_cover_black-cover",{autoAlpha:0,ease:"ease-secondary",duration:s},0.6),C.from(k,{scale:1.2,ease:"ease-secondary",duration:s},"<")}if(document.querySelector(".hero_contact_wrap")){let C=document.querySelector(".hero_contact_wrap"),q=C.querySelectorAll(".lines-split"),k=C.querySelector(".hero_contact_cover"),J=gsap.timeline();J.from(q,{yPercent:100,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I}),J.from(k,{yPercent:10,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T},0.4),J.from(".hero_contact_details > *",{yPercent:100,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I},"-=0.8")}if(document.querySelector(".hero_systems_wrap")){let q=document.querySelector(".hero_systems_wrap").querySelector(".hero_systems_cover"),k=gsap.timeline();k.from(q,{yPercent:100,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T}),k.from(".hero_systems_content > *",{yPercent:100,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:0.1},"-=0.5")}if(document.querySelector(".hero_careers_wrap")){let C=document.querySelector(".hero_careers_wrap"),q=C.querySelector(".hero_careers_arrow"),k=C.querySelectorAll(".lines-split"),J=C.querySelector(".hero_careers_content");gsap.timeline().from(q,{y:20,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T}).from(k,{yPercent:100,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I},"-=0.8").from(J,{y:20,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T},"-=0.7")}if(document.querySelector(".hero_case_wrap")){let C=document.querySelector(".page_frame"),q=C.querySelector(".hero_case_client"),k=C.querySelectorAll(".lines-split"),J=C.querySelector(".hero_case_cover"),w=C.querySelector(".hero_case_results-title"),Q=C.querySelectorAll(".hero_case_results_block"),z=C.querySelector(".hero_about_cover_black-cover"),j=gsap.timeline();j.from(q,{yPercent:100,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T},0.2),j.from(k,{yPercent:50,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I},0.3),j.from([J,w],{yPercent:20,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I},0.5),j.from(Q,{yPercent:20,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I},0.6),j.to(z,{autoAlpha:0,ease:"ease-secondary",duration:T},1)}}window.pageCleanupFunctions=new Set;function Tc(){async function c(z){let j=document.body;if(j.dataset.navigationStatus==="is-open")j.dataset.navigationStatus="is-closed",i();if(window.cleanupModalLenis)window.cleanupModalLenis();window.pageCleanupFunctions.forEach((K)=>{try{K()}catch(M){console.warn("Error executing cleanup function:",M)}}),window.pageCleanupFunctions.clear(),document.querySelectorAll("[data-navigation-status]").forEach((K)=>K.setAttribute("data-navigation-status","is-closed")),yc(z.current)}async function C(z){if(B)B.destroy();Q(),z.current.container.remove(),await Nc(100)}async function q(z){ScrollTrigger.getAll().forEach((j)=>j.kill()),gc(z),w(z.next.container),Mc()}async function k(z){Qc(z.next)}async function J(z){if(window.scrollTo(0,0),B)B.scrollTo(0,{immediate:!0,force:!0,lock:!0,duration:0.0166});ScrollTrigger.refresh()}barba.init({sync:!0,preventRunning:!0,timeout:7000,transitions:[{name:"default",async leave(z){await c(z),await Nc($c),await C(z)},async beforeEnter(z){await q(z),gsap.timeline().to(".transition_container",{yPercent:-100,ease:"ease-secondary",duration:T}).to(".transition_bottom",{scaleY:0,ease:"ease-secondary",duration:T},"<").to(".transition_screen",{backgroundColor:"rgba(28, 28, 28, 0)",ease:"ease-secondary",duration:p},"<").to(".transition_screen",{backgroundColor:"rgba(28, 28, 28, 0)",ease:"ease-secondary",duration:p},"<")},async enter(z){await k(z)},async afterEnter(z){await J(z)},once(z){w(z.next.container),Mc(),Fc()}}],views:[{namespace:"home",afterEnter(){pc(),Oc(),d()}},{namespace:"works",afterEnter(){uc()}},{namespace:"about",afterEnter(){mc(),setTimeout(()=>d(),1500)}},{namespace:"case-study",afterEnter(){let z=oc();if(z)window.pageCleanupFunctions.add(z);Oc()}},{namespace:"careers",afterEnter(){rc()}},{namespace:"contact",afterEnter(){d()}},{namespace:"systems",afterEnter(){d()}}]});function w(z){kc(),ScrollTrigger.refresh()}function Q(){if(typeof ScrollTrigger!=="undefined")ScrollTrigger.killAll()}history.scrollRestoration="manual"}function gc(c){let q=new DOMParser().parseFromString(c.next.html,"text/html"),k=$(q).find("html").attr("data-wf-page");if($(q).find("body").is("[data-page-type]")){let Q=$(q).find("body").attr("data-page-type");$("body").attr("data-page-type",Q)}else $("body").removeAttr("data-page-type");$("html").attr("data-wf-page",k),window.Webflow&&window.Webflow.destroy(),window.Webflow&&window.Webflow.ready();let w=window.Webflow?.require("ix2");if(typeof w!=="undefined")w.init();$(".w--current").removeClass("w--current"),$("a").each(function(){if($(this).attr("href")===window.location.pathname)$(this).addClass("w--current")})}function Nc(c){return c=c||2000,new Promise((C)=>{setTimeout(()=>{C()},c)})}function hc(){let c=document.querySelectorAll("[data-split-text]");if(c.length)c.forEach((C)=>{let q=SplitText.create(C,{type:"lines",linesClass:"lines-split",wordsClass:"words-split",autoSplit:!0,ignore:".no-split",onSplit:(k)=>{if(C.textSplit=k,C.hasAttribute("data-animate-scroll"))return Ac(k.lines,C);return null}})})}function Ac(c,C){return gsap.timeline({scrollTrigger:{trigger:C,start:"top 80%",once:!0,invalidateOnRefresh:!0}}).from(c,{yPercent:20,opacity:0,rotate:0.001,filter:"blur(5px)",ease:"ease-secondary",duration:T,stagger:I})}function d(){let c=document.querySelector("[data-webgl-container]"),C=c?.querySelector(".g_canvas_distortion"),q=document.getElementById("distorted-image");if(!c)return;if(!C)return;if(!q)return;let w={falloff:0.18,alpha:0.97,dissipation:0.965,distortionStrength:(()=>{let y=c.dataset.distortionStrength||c.dataset.distortion||q.dataset.distortionStrength||q.dataset.distortion,_=parseFloat(y);return!isNaN(_)&&_>=0?_:0.08})(),chromaticAberration:0.004,chromaticSpread:1,velocityScale:0.6,velocityDamping:0.85,mouseRadius:0.18,motionBlurStrength:0.35,motionBlurDecay:0.88,motionBlurThreshold:0.5},Q=`
+    uniform vec2 uMouse;
+    uniform vec2 uVelocity;
+    uniform vec2 uResolution;
+    uniform float uFalloff;
+    uniform float uAlpha;
+    uniform float uDissipation;
+    uniform float uAspect;
+    uniform sampler2D uTexture;
+    
+    varying vec2 vUv;
+    
+    void main() {
+        vec2 uv = vUv;
+        
+        // Get previous flowmap state
+        vec4 color = texture2D(uTexture, uv);
+        
+        // Apply dissipation (fading)
+        color.rgb *= uDissipation;
+        
+        // Calculate mouse influence
+        vec2 cursor = uMouse;
+        
+        // Correct for aspect ratio
+        vec2 aspectUv = uv;
+        aspectUv.x *= uAspect;
+        cursor.x *= uAspect;
+        
+        float dist = distance(aspectUv, cursor);
+        float influence = 1.0 - smoothstep(0.0, uFalloff, dist);
+        
+        vec2 velocityContribution = vec2(uVelocity.x, -uVelocity.y) * influence * uAlpha;
+        color.rg += velocityContribution;
+        
+        // Store velocity magnitude in blue channel
+        color.b = length(color.rg) * 2.0;
+        
+        gl_FragColor = color;
+    }
+  `,z=`
+    uniform sampler2D uLogo;
+    uniform sampler2D uFlowmap;
+    uniform sampler2D uPreviousFrame;
+    uniform vec2 uImageScale;
+    uniform vec2 uImageOffset;
+    uniform float uDistortionStrength;
+    uniform float uChromaticAberration;
+    uniform float uChromaticSpread;
+    uniform float uMotionBlurStrength;
+    uniform float uMotionBlurDecay;
+    uniform float uMotionBlurThreshold;
+    uniform bool uIsFirstFrame;
+    
+    varying vec2 vUv;
+    varying vec2 vImageUv; // Pre-calculated in vertex shader
+    
+    precision mediump float;
+    
+    void main() {
+        vec2 uv = vUv;
+        
+        // Single flowmap sample
+        vec3 flow = texture2D(uFlowmap, uv).rgb;
+        float flowMagnitude = length(flow.rg);
+        
+        // Base distorted UV
+        vec2 distortedImageUv = vImageUv + flow.rg * uDistortionStrength * 0.5;
+        
+        // Clean chromatic aberration (no color boosting)
+        float aberration = flow.b * uChromaticAberration;
+        vec2 flowDir = flowMagnitude > 0.001 ? normalize(flow.rg) : vec2(0.0);
+        
+        // Calculate chromatic offsets
+        vec2 redOffset = flowDir * aberration * uChromaticSpread;
+        vec2 blueOffset = -redOffset;
+        vec2 greenOffset = vec2(-flowDir.y, flowDir.x) * aberration * uChromaticSpread * 0.8;
+        
+        // Sample RGB channels separately
+        vec2 redUv = distortedImageUv + redOffset;
+        vec2 greenUv = distortedImageUv + greenOffset;
+        vec2 blueUv = distortedImageUv + blueOffset;
+        
+        // Fast bounds checking for all channels
+        bool redInBounds = (redUv.x >= 0.0 && redUv.x <= 1.0 && redUv.y >= 0.0 && redUv.y <= 1.0);
+        bool greenInBounds = (greenUv.x >= 0.0 && greenUv.x <= 1.0 && greenUv.y >= 0.0 && greenUv.y <= 1.0);
+        bool blueInBounds = (blueUv.x >= 0.0 && blueUv.x <= 1.0 && blueUv.y >= 0.0 && blueUv.y <= 1.0);
+        bool centerInBounds = (distortedImageUv.x >= 0.0 && distortedImageUv.x <= 1.0 && distortedImageUv.y >= 0.0 && distortedImageUv.y <= 1.0);
+        
+        // Early exit if completely out of bounds
+        if (!redInBounds && !greenInBounds && !blueInBounds && !centerInBounds) {
+            gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
+            return;
+        }
+        
+        // Sample channels with fallback to center sample
+        vec4 centerSample = centerInBounds ? texture2D(uLogo, distortedImageUv) : vec4(0.0);
+        
+        float r = redInBounds ? texture2D(uLogo, redUv).r : centerSample.r;
+        float g = greenInBounds ? texture2D(uLogo, greenUv).g : centerSample.g;
+        float b = blueInBounds ? texture2D(uLogo, blueUv).b : centerSample.b;
+        
+        // Use center sample alpha or max of available alphas
+        float alpha = centerSample.a;
+        if (!centerInBounds) {
+            alpha = 0.0;
+            if (redInBounds) alpha = max(alpha, texture2D(uLogo, redUv).a);
+            if (greenInBounds) alpha = max(alpha, texture2D(uLogo, greenUv).a);
+            if (blueInBounds) alpha = max(alpha, texture2D(uLogo, blueUv).a);
+        }
+        
+        // Early exit if no valid alpha
+        if (alpha < 0.01) {
+            gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
+            return;
+        }
+        
+        // Clean color - NO color boosting or enhancement
+        vec3 color = vec3(r, g, b);
+        vec4 currentColor = vec4(color, alpha);
+        
+        // Fast motion blur (only if needed)
+        if (!uIsFirstFrame && flowMagnitude > uMotionBlurThreshold) {
+            vec4 previousColor = texture2D(uPreviousFrame, uv);
+            float blurAmount = min(flowMagnitude * uMotionBlurStrength, 0.7);
+            currentColor.rgb = mix(currentColor.rgb, previousColor.rgb, blurAmount * uMotionBlurDecay);
+        }
+        
+        gl_FragColor = currentColor;
+    }
+`,j=`
+    uniform vec2 uImageScale;
+    uniform vec2 uImageOffset;
+    
+    varying vec2 vUv;
+    varying vec2 vImageUv;
+    
+    void main() {
+        vUv = uv;
+        
+        // Pre-calculate image UV in vertex shader (huge performance gain)
+        vec2 centeredUv = (uv - 0.5) / uImageScale + uImageOffset;
+        vImageUv = centeredUv + 0.5;
+        
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+`,G=`
+    uniform sampler2D uLogo;
+    uniform sampler2D uFlowmap;
+    uniform sampler2D uPreviousFrame;
+    uniform vec2 uImageScale;
+    uniform vec2 uImageOffset;
+    uniform float uDistortionStrength;
+    uniform float uChromaticAberration;
+    uniform float uChromaticSpread;
+    uniform vec2 uResolution;
+    uniform float uMotionBlurStrength;
+    uniform float uMotionBlurDecay;
+    uniform float uMotionBlurThreshold;
+    uniform bool uIsFirstFrame;
+    
+    varying vec2 vUv;
+
+    precision mediump float;
+    
+    // Convert canvas UV to image UV
+    vec2 canvasToImageUV(vec2 uv) {
+        vec2 centeredUv = (uv - 0.5);
+        centeredUv /= uImageScale;
+        centeredUv += uImageOffset;
+        return centeredUv + 0.5;
+    }
+    
+    // Sample texture with proper bounds checking for RGB split
+    vec4 sampleLogoExtended(vec2 uv) {
+        vec2 imageUv = canvasToImageUV(uv);
+        
+        // Return transparent if completely outside bounds
+        if (imageUv.x < 0.0 || imageUv.x > 1.0 || imageUv.y < 0.0 || imageUv.y > 1.0) {
+            return vec4(0.0, 0.0, 0.0, 0.0);
+        }
+        
+        return texture2D(uLogo, imageUv);
+    }
+    
+    // Check if we're within the original image bounds
+    bool isWithinImageBounds(vec2 uv) {
+        vec2 imageUv = canvasToImageUV(uv);
+        return imageUv.x >= 0.0 && imageUv.x <= 1.0 && imageUv.y >= 0.0 && imageUv.y <= 1.0;
+    }
+    
+    void main() {
+        vec2 uv = vUv;
+        
+        // Sample flowmap
+        vec3 flow = texture2D(uFlowmap, uv).rgb;
+        float flowMagnitude = length(flow.rg);
+        
+        // Use flow to distort UV coordinates
+        vec2 distortedUv = uv + flow.rg * uDistortionStrength;
+        
+        // Calculate chromatic aberration
+        float aberrationAmount = flow.b * uChromaticAberration;
+        vec2 flowDirection = length(flow.rg) > 0.0 ? normalize(flow.rg) : vec2(0.0);
+        
+        // Create chromatic aberration offsets
+        vec2 redOffset = flowDirection * aberrationAmount * uChromaticSpread;
+        vec2 greenOffset = vec2(-flowDirection.y, flowDirection.x) * aberrationAmount * uChromaticSpread * 0.8;
+        vec2 blueOffset = -flowDirection * aberrationAmount * uChromaticSpread;
+        
+        // Sample RGB channels separately with extended bounds
+        vec2 redUv = distortedUv + redOffset;
+        vec2 greenUv = distortedUv + greenOffset;
+        vec2 blueUv = distortedUv + blueOffset;
+        
+        float r = sampleLogoExtended(redUv).r;
+        float g = sampleLogoExtended(greenUv).g;
+        float b = sampleLogoExtended(blueUv).b;
+        
+        // Get center sample for alpha reference
+        vec4 centerSample = sampleLogoExtended(distortedUv);
+        
+        // Determine alpha based on any of the RGB samples being within bounds
+        float alpha = 0.0;
+        if (isWithinImageBounds(redUv)) {
+            alpha = max(alpha, sampleLogoExtended(redUv).a);
+        }
+        if (isWithinImageBounds(greenUv)) {
+            alpha = max(alpha, sampleLogoExtended(greenUv).a);
+        }
+        if (isWithinImageBounds(blueUv)) {
+            alpha = max(alpha, sampleLogoExtended(blueUv).a);
+        }
+        if (isWithinImageBounds(distortedUv)) {
+            alpha = max(alpha, centerSample.a);
+        }
+        
+        // Early exit if no valid samples
+        if (alpha < 0.01) {
+            gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
+            return;
+        }
+        
+        // Build RGB color
+        vec3 color = vec3(r, g, b);
+        
+        // Fallback for dark areas - use center sample if available
+        float totalBrightness = r + g + b;
+        if (totalBrightness < 0.05 && isWithinImageBounds(distortedUv)) {
+            color = centerSample.rgb;
+        }
+        
+        // Color boosting for logos when there's actual distortion
+        if (flowMagnitude > 0.01) {
+            // Boost individual channels for pure colors
+            float threshold = 0.05;
+            if (r > threshold && r > g + 0.1 && r > b + 0.1) {
+                color.r = min(1.0, r * 1.8);
+                color.g *= 0.8;
+                color.b *= 0.8;
+            }
+            if (g > threshold && g > r + 0.1 && g > b + 0.1) {
+                color.g = min(1.0, g * 1.6);
+                color.r *= 0.8;
+                color.b *= 0.8;
+            }
+            if (b > threshold && b > r + 0.1 && b > g + 0.1) {
+                color.b = min(1.0, b * 2.0);
+                color.r *= 0.8;
+                color.g *= 0.8;
+            }
+            
+            // Add subtle glow for vibrant colors
+            float glowStrength = flow.b * 0.15;
+            color += color * glowStrength;
+        }
+        
+        vec4 currentColor = vec4(color, alpha);
+        
+        // Motion blur implementation
+        if (!uIsFirstFrame) {
+            // Sample previous frame
+            vec4 previousColor = texture2D(uPreviousFrame, uv);
+            
+            // Calculate motion blur amount based on flow magnitude
+            float motionAmount = smoothstep(uMotionBlurThreshold, uMotionBlurThreshold + 0.05, flowMagnitude);
+            float blurStrength = motionAmount * uMotionBlurStrength;
+            
+            // Blend current frame with previous frame using proper alpha blending
+            // Higher flow = more motion blur (more previous frame)
+            vec3 blendedColor = mix(currentColor.rgb, previousColor.rgb, blurStrength * uMotionBlurDecay);
+            float blendedAlpha = max(currentColor.a, previousColor.a * uMotionBlurDecay);
+            
+            currentColor = vec4(blendedColor, blendedAlpha);
+        }
+        
+        gl_FragColor = currentColor;
+    }
+`,K=`
+    varying vec2 vUv;
+    
+    void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,M=new THREE.Scene,W=new THREE.OrthographicCamera(-1,1,1,-1,0,1),E=new THREE.WebGLRenderer({canvas:C,alpha:!0,antialias:!1,preserveDrawingBuffer:!1,dither:!0});E.setClearColor(0,0);let H={current:new THREE.Vector2(-1,-1),target:new THREE.Vector2(-1,-1),velocity:new THREE.Vector2(0,0),lastPosition:new THREE.Vector2(-1,-1),smoothVelocity:new THREE.Vector2(0,0)},A,S,R,Y,U,Z,O,N,X=!1,P=!0,h=!1,g=null,x=null;function v(){let y=new THREE.TextureLoader;y.crossOrigin="anonymous",y.load(q.src,t,void 0,Rc)}function t(y){U=y,U.minFilter=THREE.LinearFilter,U.magFilter=THREE.LinearFilter,U.wrapS=THREE.ClampToEdgeWrapping,U.wrapT=THREE.ClampToEdgeWrapping,h=q.hasAttribute("data-webgl-image");let _=E.capabilities.isWebGL2?THREE.HalfFloatType:THREE.UnsignedByteType,D={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,type:_,colorSpace:THREE.SRGBColorSpace},b=128;A=new THREE.WebGLRenderTarget(b,b,D),S=new THREE.WebGLRenderTarget(b,b,D);let F=Math.min(c.clientWidth,512),V=Math.min(c.clientHeight,512);R=new THREE.WebGLRenderTarget(F,V,D),Y=new THREE.WebGLRenderTarget(F,V,D),Uc();let r=new THREE.PlaneGeometry(2,2);N=new THREE.Mesh(r,Z),l(),Wc(),X=!0,Jc()}function Rc(y){console.error("Failed to load texture:",y)}function Uc(){if(Z=new THREE.ShaderMaterial({vertexShader:K,fragmentShader:Q,uniforms:{uMouse:{value:H.current.clone()},uVelocity:{value:H.velocity.clone()},uResolution:{value:new THREE.Vector2},uFalloff:{value:w.falloff},uAlpha:{value:w.alpha},uDissipation:{value:w.dissipation},uAspect:{value:1},uTexture:{value:null}}}),h)O=new THREE.ShaderMaterial({vertexShader:j,fragmentShader:z,uniforms:{uLogo:{value:U},uFlowmap:{value:null},uPreviousFrame:{value:null},uImageScale:{value:new THREE.Vector2(1,1)},uImageOffset:{value:new THREE.Vector2(0,0)},uDistortionStrength:{value:w.distortionStrength},uChromaticAberration:{value:w.chromaticAberration},uChromaticSpread:{value:w.chromaticSpread},uMotionBlurStrength:{value:w.motionBlurStrength},uMotionBlurDecay:{value:w.motionBlurDecay},uMotionBlurThreshold:{value:w.motionBlurThreshold},uIsFirstFrame:{value:!0}},transparent:!0});else O=new THREE.ShaderMaterial({vertexShader:K,fragmentShader:G,uniforms:{uLogo:{value:U},uFlowmap:{value:null},uPreviousFrame:{value:null},uImageScale:{value:new THREE.Vector2(1,1)},uImageOffset:{value:new THREE.Vector2(0,0)},uDistortionStrength:{value:w.distortionStrength},uChromaticAberration:{value:w.chromaticAberration},uChromaticSpread:{value:w.chromaticSpread},uResolution:{value:new THREE.Vector2},uMotionBlurStrength:{value:w.motionBlurStrength},uMotionBlurDecay:{value:w.motionBlurDecay},uMotionBlurThreshold:{value:w.motionBlurThreshold},uIsFirstFrame:{value:!0}},transparent:!0})}function Wc(){c.addEventListener("mousemove",qc),c.addEventListener("mouseenter",wc),c.addEventListener("mouseleave",zc),c.addEventListener("touchstart",Cc,{passive:!0}),c.addEventListener("touchmove",Ec,{passive:!0}),c.addEventListener("touchend",Gc,{passive:!0}),window.addEventListener("resize",l)}function f(y,_){let D=c.getBoundingClientRect();return{x:(y-D.left)/D.width,y:1-(_-D.top)/D.height}}function qc(y){let _=f(y.clientX,y.clientY);Hc(_.x,_.y)}function wc(y){let _=f(y.clientX,y.clientY);H.current.set(_.x,_.y),H.target.set(_.x,_.y),H.lastPosition.set(_.x,_.y)}function zc(){H.target.set(-1,-1)}function Cc(y){if(y.touches.length>0){let _=y.touches[0],D=f(_.clientX,_.clientY);H.current.set(D.x,D.y),H.target.set(D.x,D.y),H.lastPosition.set(D.x,D.y)}}function Ec(y){if(y.touches.length>0){let _=y.touches[0],D=f(_.clientX,_.clientY);Hc(D.x,D.y)}}function Gc(){H.target.set(-1,-1)}function Hc(y,_){H.target.set(y,_)}function Xc(){H.lastPosition.copy(H.current),H.current.lerp(H.target,0.7);let y=H.current.x-H.lastPosition.x,_=H.current.y-H.lastPosition.y,D=new THREE.Vector2(y,_);D.multiplyScalar(80),H.velocity.lerp(D,0.6),H.smoothVelocity.lerp(H.velocity,0.3),H.velocity.multiplyScalar(w.velocityDamping)}function l(){let{clientWidth:y,clientHeight:_}=c;E.setSize(y,_),E.setPixelRatio(Math.min(window.devicePixelRatio,2));let D=y/_;if(Z)Z.uniforms.uResolution.value.set(y,_),Z.uniforms.uAspect.value=D;if(O){if(O.uniforms.uResolution)O.uniforms.uResolution.value.set(y,_);Yc(y,_)}if(R&&Y){let b=Math.min(y,512),F=Math.min(_,512);R.setSize(b,F),Y.setSize(F,F)}}function Yc(y,_){if(!U)return;let D=U.image.width,b=U.image.height,F=D/b,V=y/_,r,n;if(h)if(F>V)r=F/V,n=1;else r=1,n=V/F;else if(F>V)r=1,n=V/F;else r=F/V,n=1;O.uniforms.uImageScale.value.set(r,n),O.uniforms.uImageOffset.value.set(0,0)}function Zc(){if(!X)return;let{clientWidth:y,clientHeight:_}=c;if(y===0||_===0)return;if(document.hidden)return;Xc(),Z.uniforms.uMouse.value.copy(H.current),Z.uniforms.uVelocity.value.copy(H.smoothVelocity),Z.uniforms.uVelocity.value.multiplyScalar(w.velocityScale),N.material=Z,Z.uniforms.uTexture.value=S.texture,E.setRenderTarget(A),E.render(N,W),N.material=O,O.uniforms.uFlowmap.value=A.texture,O.uniforms.uPreviousFrame.value=Y.texture,O.uniforms.uIsFirstFrame.value=P,E.setRenderTarget(R),E.render(N,W),E.setRenderTarget(null),E.render(N,W);let D=A;A=S,S=D;let b=R;R=Y,Y=b,P=!1}function Jc(){if(x)x.begin();if(Zc(),x)x.end();requestAnimationFrame(Jc)}function sc(){if(typeof lil==="undefined"){console.warn("lil-gui not loaded. GUI controls disabled.");return}g=new lil.GUI({title:"Image Distortion Controls"});let y=g.addFolder("Flowmap");y.add(w,"falloff",0.1,1,0.01).onChange(L),y.add(w,"alpha",0,3,0.01).onChange(L),y.add(w,"dissipation",0.8,0.999,0.001).onChange(L);let _=g.addFolder("Distortion");_.add(w,"distortionStrength",0,0.2,0.001).onChange(L),_.add(w,"chromaticAberration",0,0.1,0.001).onChange(L),_.add(w,"chromaticSpread",1,8,0.1).onChange(L);let D=g.addFolder("Motion Blur");D.add(w,"motionBlurStrength",0,1,0.01).onChange(L),D.add(w,"motionBlurDecay",0.5,0.99,0.01).onChange(L),D.add(w,"motionBlurThreshold",0,0.1,0.001).onChange(L);let b=g.addFolder("Mouse");b.add(w,"velocityScale",0.1,3,0.1),b.add(w,"velocityDamping",0.1,0.99,0.01)}function L(){if(Z)Z.uniforms.uFalloff.value=w.falloff,Z.uniforms.uAlpha.value=w.alpha,Z.uniforms.uDissipation.value=w.dissipation;if(O){if(O.uniforms.uDistortionStrength.value=w.distortionStrength,O.uniforms.uMotionBlurStrength.value=w.motionBlurStrength,O.uniforms.uMotionBlurDecay.value=w.motionBlurDecay,O.uniforms.uMotionBlurThreshold.value=w.motionBlurThreshold,O.uniforms.uChromaticAberration)O.uniforms.uChromaticAberration.value=w.chromaticAberration;if(O.uniforms.uChromaticSpread)O.uniforms.uChromaticSpread.value=w.chromaticSpread}}function vc(){if(typeof Stats==="undefined"){console.warn("Stats.js not loaded. Performance monitoring disabled.");return}x=new Stats,x.showPanel(0),x.dom.style.position="fixed",x.dom.style.top="10px",x.dom.style.right="10px",x.dom.style.zIndex="10000",document.body.appendChild(x.dom)}function _c(){if(c.removeEventListener("mousemove",qc),c.removeEventListener("mouseenter",wc),c.removeEventListener("mouseleave",zc),c.removeEventListener("touchstart",Cc),c.removeEventListener("touchmove",Ec),c.removeEventListener("touchend",Gc),window.removeEventListener("resize",l),A)A.dispose();if(S)S.dispose();if(R)R.dispose();if(Y)Y.dispose();if(U)U.dispose();if(Z)Z.dispose();if(O)O.dispose();if(g)g.destroy();if(x&&x.dom.parentElement)x.dom.parentElement.removeChild(x.dom);E.dispose()}return v(),_c}function Dc(){let c=document.querySelectorAll(".about_team_item");if(c.length)a.add("(min-width: 768px)",()=>{gsap.set(c,{y:70,opacity:0}),gsap.to(c,{y:0,opacity:1,duration:1,stagger:0.15,ease:"ease-secondary",scrollTrigger:{trigger:".about_team_list",start:"top 85%",end:"bottom 60%",scrub:1}})});let C=document.querySelectorAll(".hero_home_footer_svg"),q=document.querySelector(".footer_bottom_title");if(C.length&&q)gsap.timeline({scrollTrigger:{trigger:q,start:"top bottom",end:"bottom bottom",once:!0}}).from(C,{yPercent:110,ease:"ease-secondary",duration:T,stagger:{amount:0.25,from:"end"},delay:0.05});let k=document.querySelectorAll(".cta_contain_heading_bg"),J=document.querySelectorAll(".g_bottom_progressive");if(gsap.set(J,{opacity:0}),J.length||k.length){let z=0,j=0,G=1,K=document.body.getAttribute("data-page-type")==="horizontal";a.add("(min-width: 768px)",()=>{gsap.set(k,{y:0,filter:"blur(0px)"});let M={trigger:K?"[data-horizontal-page]":"body",onUpdate:(W)=>{let E=W.scroll(),H=E-j;if(G=H>0?1:-1,z=Math.abs(H),j=E,J.length){let Y=gsap.utils.clamp(0,10,z)/10;gsap.to(J,{opacity:Y,duration:s,ease:"ease-secondary"})}if(k.length){let U=gsap.utils.clamp(0,20,z)/20*15;k.forEach((Z,O)=>{let N=0,X=0;switch(O%3){case 0:X=G===1?-U:U,N=U*0.8*0.05;break;case 1:X=(G===1?-U:U)*0.7,N=-U*0.8*0.4;break;case 2:X=(G===1?-U:U)*1.3,N=U*0.8*0.6;break}gsap.to(Z,{x:N,y:X,ease:"ease-secondary",duration:T})})}}};if(K)M.start="left right",M.end="right left",M.horizontal=!0;else M.start="top top",M.end="bottom bottom";ScrollTrigger.create(M)})}let w=document.querySelector(".footer_contain");if(w)a.add("(min-width: 768px)",()=>{let z=gsap.timeline({scrollTrigger:{trigger:w,start:"top bottom",end:"120% bottom",scrub:!0}}),j=gsap.timeline({scrollTrigger:{trigger:".footer_overlay",start:"top bottom",end:"90% bottom",scrub:!0}});z.from(w,{y:-200}),j.fromTo(".footer_overlay",{opacity:1},{opacity:0},0)});let Q=document.querySelectorAll("[data-scroll-container]");if(Q.length){let z=window.matchMedia("(prefers-reduced-motion: reduce)").matches;a.add("(min-width: 768px)",()=>{if(!z)Q.forEach((j)=>{let G=j.querySelectorAll("[data-translate-hero]");if(G.length){let K=parseFloat(j.dataset.targetTranslate)||800,M=j.dataset.inverseTranslate?parseFloat(j.dataset.inverseTranslate):-K,E=(j.dataset.direction||"vertical")==="horizontal",H=j.dataset.start||(E?"left right":"top top"),A=j.dataset.end||(E?"right left":"bottom top"),S=E?"x":"y";G.forEach((R)=>{let Y={trigger:j,start:H,end:A,scrub:!0};if(E)Y.horizontal=!0;gsap.fromTo(R,{[S]:M},{[S]:K,ease:"none",scrollTrigger:Y})})}})})}}function Sc(){if(document.body.getAttribute("data-page-type")!=="horizontal"||jc())return;let q=0,k;function J(){if(q!==0)window.scrollBy(q*4,0),k=requestAnimationFrame(J)}window.addEventListener("keydown",(w)=>{if(document.body.getAttribute("data-page-type")==="horizontal")switch(w.key){case"ArrowUp":if(w.preventDefault(),q!==-1){if(q=-1,!k)J()}break;case"ArrowDown":if(w.preventDefault(),q!==1){if(q=1,!k)J()}break}}),window.addEventListener("keyup",(w)=>{if(w.key==="ArrowUp"||w.key==="ArrowDown"){if(q=0,k)cancelAnimationFrame(k),k=null}})}function xc(){let c=document.title,C="Click for ROIdeas®";window.addEventListener("focus",()=>{document.title=c}),window.addEventListener("blur",()=>{document.title="Click for ROIdeas®"});function q(){let j;window.addEventListener("resize",()=>{clearTimeout(j),j=setTimeout(()=>{let G=e;if(e=cc(),G!==e)kc(),ScrollTrigger.refresh()},150)})}q();function k(){document.querySelectorAll("[data-index-group]").forEach((j)=>{let G=j.dataset.indexGroup;j.querySelectorAll(`[data-index-item="${G}"]`).forEach((M,W)=>{let E=W+1;M.textContent=E<10?`0${E}`:`${E}`})})}function J(){let j=document.querySelectorAll("[data-count-group]");if(!j.length)return;j.forEach((G)=>{let K=G.dataset.countGroup,M=G.querySelectorAll("[data-count-item]").length,W=document.querySelectorAll(`[data-count-display="${K}"]`);if(W.length)W.forEach((E)=>E.textContent=M)})}k(),J();let w=new Date().getFullYear();document.querySelectorAll("[data-current-year]").forEach((j)=>{j.textContent=w});function z(){let j=document.querySelectorAll("[data-current-time]");if(!j.length)return;let G=new Date,K=G.toLocaleDateString("en-US",{weekday:"long",timeZone:"Australia/Sydney"}),M=G.toLocaleTimeString("en-US",{hour12:!1,hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Australia/Sydney"}),W=`${K} ${M}`;j.forEach((E)=>{E.textContent=W})}setInterval(z,1000)}function kc(){if(Webflow.env("editor"))return;Kc=jc();let q=document.body.getAttribute("data-page-type")==="horizontal"&&!Kc;if(B)B.destroy();B=new Lenis({duration:0.8,orientation:q?"horizontal":"vertical"}),B.on("scroll",ScrollTrigger.update),gsap.ticker.add((k)=>{B?.raf(k*1000),o?.raf(k*1000)}),gsap.ticker.lagSmoothing(0),B.scrollTo(0,{immediate:!0,force:!0,lock:!0,duration:0.0166})}function Bc(){let c=document.querySelector(".page_wrap");if(c&&c.getAttribute("data-barba-namespace")==="home"){let q=document.querySelector(".navbar_home"),k=document.querySelector(".navbar_left_tagline");if(q||k)ScrollTrigger.create({trigger:".hero_home_wrap",start:"70% top",end:"max",onEnter:()=>{gsap.to([q,k],{autoAlpha:1,duration:p,ease:"ease-secondary",stagger:0.1})},onLeaveBack:()=>{gsap.to([q,k],{autoAlpha:0,duration:p,ease:"ease-secondary",stagger:0.05})}})}let C=document.querySelector(".navbar_wrap");ScrollTrigger.create({start:"top top",end:"max",onUpdate:(q)=>{if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-300)gsap.to(C,{autoAlpha:0,duration:p,ease:"ease-secondary"});else gsap.to(C,{autoAlpha:1,duration:p,ease:"ease-secondary"})}})}var m;function i(){if(m)m.kill();document.body.removeAttribute("data-lenis-prevent"),document.body.classList.remove("overflow-hidden");let c=document.querySelector(".menu_wrap"),C=c.querySelectorAll(".lines-split"),q=c.querySelectorAll(".menu_contain_bottom_text");m=gsap.timeline(),m.to(".menu_wrap",{autoAlpha:0,duration:Pc,ease:"ease-fade"}).to(C,{yPercent:-102,duration:u,ease:"ease-secondary"},"<").to(".menu_links_line",{xPercent:-100,duration:u,ease:"ease-secondary",stagger:I},"<").to(q,{yPercent:-100,duration:u,ease:"ease-secondary",stagger:I},"<").to(".menu_contain_text",{yPercent:-150,duration:u,ease:"ease-secondary",stagger:I},"<")}function Ic(){let c=document.querySelector(".menu_wrap"),C=c.querySelectorAll(".lines-split"),q=c.querySelectorAll(".menu_contain_bottom_text");if(m)m.kill(),gsap.set(".menu_contain_text",{yPercent:150}),gsap.set(C,{yPercent:102}),gsap.set(".menu_links_line",{xPercent:-100}),gsap.set(q,{yPercent:100});document.body.setAttribute("data-lenis-prevent","true"),document.body.classList.add("overflow-hidden"),m=gsap.timeline(),m.to(".menu_wrap",{autoAlpha:1,duration:p,ease:"ease-fade"}).to(C,{yPercent:0,duration:T,ease:"ease-secondary",stagger:I},"<").to(".menu_contain_text",{yPercent:0,duration:T,ease:"ease-secondary",stagger:I},"-=1.2").to(".menu_links_line",{xPercent:0,duration:T,ease:"ease-secondary",stagger:I},"-=1").to(q,{yPercent:0,duration:u,ease:"ease-secondary",stagger:0.15},"-=1")}function bc(){let c=document.body,C=document.querySelectorAll("[data-menu-btn]"),q=document.querySelector(".menu_wrap"),k=q.querySelectorAll(".lines-split"),J=q.querySelectorAll(".menu_contain_bottom_text");if(!C.length)return;gsap.set(J,{yPercent:150}),gsap.set(".menu_contain_text",{yPercent:150}),gsap.set(k,{yPercent:100}),gsap.set(".menu_links_line",{xPercent:-100});let w=()=>{let z=c.dataset.navigationStatus==="is-open";if(c.dataset.navigationStatus=z?"is-closed":"is-open",z)i();else Ic()},Q=()=>{if(c.dataset.navigationStatus==="is-open")c.dataset.navigationStatus="is-closed",i()};C.forEach((z)=>z.addEventListener("click",w)),document.addEventListener("keydown",(z)=>{if(z.key==="Escape"&&c.dataset.navigationStatus==="is-open")Q()})}function Fc(){gsap.set(".transition_container",{yPercent:100},0);let c=document.querySelectorAll(".preloader_line"),C=document.querySelector(".preloader_logo_text"),q=document.querySelector(".preloader_content_clients");document.body.setAttribute("data-lenis-prevent","true"),document.body.classList.add("overflow-hidden");function k(){let K=document.querySelectorAll(".preloader_clients_item");if(K.length===0)return null;gsap.set(K,{autoAlpha:0});let M=0,W;function E(){if(M>0){let R=K[M-1];gsap.set(R,{autoAlpha:0})}else if(M===0&&K.length>1){let R=K[K.length-1];gsap.set(R,{autoAlpha:0})}let S=K[M];gsap.set(S,{autoAlpha:1}),M=(M+1)%K.length}function H(){E(),W=setInterval(E,100)}function A(){if(W)clearInterval(W),W=null}return{startCycling:H,stopCycling:A}}let J=sessionStorage.getItem("visited")!==null;sessionStorage.setItem("visited","true");let w=J?0.6:1,Q=J?0.99:1.59,z=J?1:1.6,j=k(),G=gsap.timeline();return gsap.defaults({ease:"ease-secondary",duration:T}),G.to(c,{xPercent:64,ease:"ease-preloader",stagger:{amount:0.1,from:"end"}},0),G.to(c,{xPercent:100,ease:"ease-preloader",stagger:{amount:0.1,from:"end"}},w),G.from(C,{filter:"blur(5px)",yPercent:50,duration:s},0),G.from(q,{yPercent:50,letterSpacing:"0.4em",duration:s,filter:"blur(5px)",ease:"ease-secondary"},0),G.to([C,q],{autoAlpha:1,stagger:0.15,duration:u,ease:"ease-secondary",onStart:function(){if(j)j.startCycling()}},0),G.call(function(){Qc()},null,Q+0.5),G.to(".preloader_contain",{autoAlpha:0,duration:u,ease:"ease-fade",onStart:function(){if(j)j.stopCycling()}},z),G.to(".preloader_wrap",{autoAlpha:0,duration:u,ease:"ease-fade"},z+0.5),G}function Lc(){document.querySelectorAll("[data-accordion-css-init]").forEach((c)=>{let C=c.getAttribute("data-accordion-close-siblings")==="true";c.addEventListener("click",(q)=>{let k=q.target.closest("[data-accordion-toggle]");if(!k)return;let J=k.closest("[data-accordion-status]");if(!J)return;let w=J.getAttribute("data-accordion-status")==="active";if(J.setAttribute("data-accordion-status",w?"not-active":"active"),C&&!w)c.querySelectorAll('[data-accordion-status="active"]').forEach((Q)=>{if(Q!==J)Q.setAttribute("data-accordion-status","not-active")})})})}function Oc(){document.querySelectorAll("video").forEach((C)=>{ScrollTrigger.create({trigger:C,start:"0% 100%",end:"100% 0%",onEnter:()=>{var q=C.play();if(q!==void 0)q.then((k)=>{}).catch((k)=>{})},onLeave:()=>C.pause(),onEnterBack:()=>{var q=C.play();if(q!==void 0)q.then((k)=>{}).catch((k)=>{})},onLeaveBack:()=>C.pause()})})}function Vc(){let c=document.querySelector("[data-vimeo-lightbox-init]");if(!c)return;let C=document.querySelectorAll('[data-vimeo-lightbox-control="open"]'),q=document.querySelectorAll('[data-vimeo-lightbox-control="close"]'),k=c.querySelector("iframe"),J=c.querySelector(".vimeo-lightbox__placeholder"),w=c.querySelector(".vimeo-lightbox__calc"),Q=c.querySelector(".vimeo-lightbox__calc-wrap"),z=c.querySelector("[data-vimeo-lightbox-player]"),j=null,G=null,K=null,M=c.getAttribute("data-vimeo-muted")==="true",W="ontouchstart"in window||navigator.maxTouchPoints>0,E=new Set;function H(N){let X=Math.floor(N/60).toString().padStart(2,"0"),P=Math.floor(N%60).toString().padStart(2,"0");return`${X}:${P}`}function A(N,X){let P=c.querySelector("[data-vimeo-duration]");if(P)P.textContent=H(N)}function S(N){let{offsetWidth:X,offsetHeight:P}=w;Q.style.maxWidth=Math.min(X,P/N)+"px"}function R(){if(!K)return;let{offsetHeight:N,offsetWidth:X}=z,P=N/X,h=c.querySelector(".vimeo-lightbox__iframe");if(P>K)h.style.width=P/K*100+"%",h.style.height="100%";else h.style.height=K/P*100+"%",h.style.width="100%"}function Y(){if(c.setAttribute("data-vimeo-activated","false"),j)j.pause(),c.setAttribute("data-vimeo-playing","false")}document.addEventListener("keydown",(N)=>{if(N.key==="Escape")Y()}),q.forEach((N)=>N.addEventListener("click",Y));function U(){j.on("play",()=>{c.setAttribute("data-vimeo-loaded","true")}),j.on("ended",Y),j.getDuration().then((g)=>{A(g,G),c.querySelectorAll('[data-vimeo-control="timeline"],progress').forEach((x)=>x.max=g)});let N=c.querySelector('[data-vimeo-control="timeline"]'),X=c.querySelector("progress");if(j.on("timeupdate",(g)=>{if(N)N.value=g.seconds;if(X)X.value=g.seconds;let x=c.querySelector("[data-vimeo-duration]");if(x)x.textContent=H(Math.trunc(g.seconds))}),N)["input","change"].forEach((g)=>N.addEventListener(g,(x)=>{let v=x.target.value;if(j.setCurrentTime(v),X)X.value=v}));let P;z.addEventListener("mousemove",()=>{c.setAttribute("data-vimeo-hover","true"),clearTimeout(P),P=setTimeout(()=>{c.setAttribute("data-vimeo-hover","false")},3000)});let h=c.querySelector('[data-vimeo-control="fullscreen"]');if(h){let g=()=>document.fullscreenElement||document.webkitFullscreenElement;if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))h.style.display="none";h.addEventListener("click",()=>{if(g())c.setAttribute("data-vimeo-fullscreen","false"),(document.exitFullscreen||document.webkitExitFullscreen).call(document);else c.setAttribute("data-vimeo-fullscreen","true"),(z.requestFullscreen||z.webkitRequestFullscreen).call(z)}),["fullscreenchange","webkitfullscreenchange"].forEach((x)=>document.addEventListener(x,()=>c.setAttribute("data-vimeo-fullscreen",g()?"true":"false")))}}async function Z(){let N=c.getAttribute("data-vimeo-update-size"),X=await j.getVideoWidth(),h=await j.getVideoHeight()/X,g=c.querySelector(".vimeo-lightbox__before");if(N==="true"){if(g)g.style.paddingTop=h*100+"%";S(h)}else if(N==="cover"){if(K=h,g)g.style.paddingTop="0%";R()}else S(h)}window.addEventListener("resize",()=>{if(j)Z()});async function O(N,X){if(c.setAttribute("data-vimeo-activated","loading"),c.setAttribute("data-vimeo-loaded","false"),j&&N!==G)j.pause(),await j.unload(),c.setAttribute("data-vimeo-playing","false"),G=null;if(X)["src","srcset","sizes","alt","width"].forEach((P)=>{let h=X.getAttribute(P);if(h!=null)J.setAttribute(P,h)});if(!j)k.src=`https://player.vimeo.com/video/${N}?api=1&background=1&autoplay=0&loop=0&muted=0`,j=new Vimeo.Player(k),U(),G=N,await Z();else if(N!==G)G=N,await j.loadVideo(N),await Z();if(c.setAttribute("data-vimeo-activated","true"),!W)j.setVolume(M?0:1).then(()=>{c.setAttribute("data-vimeo-playing","true"),setTimeout(()=>j.play(),50)});else if(E.has(G))j.setVolume(M?0:1).then(()=>{c.setAttribute("data-vimeo-playing","true"),j.play()})}c.querySelector('[data-vimeo-control="play"]').addEventListener("click",()=>{if(W)if(!E.has(G))j.setVolume(0).then(()=>{if(c.setAttribute("data-vimeo-playing","true"),j.play(),!M)setTimeout(()=>{j.setVolume(1),c.setAttribute("data-vimeo-muted","false")},100);E.add(G)});else j.setVolume(M?0:1).then(()=>{c.setAttribute("data-vimeo-playing","true"),j.play()});else j.setVolume(M?0:1).then(()=>{c.setAttribute("data-vimeo-playing","true"),setTimeout(()=>j.play(),50)})}),c.querySelector('[data-vimeo-control="pause"]').addEventListener("click",()=>{j.pause(),c.setAttribute("data-vimeo-playing","false")}),c.querySelector('[data-vimeo-control="mute"]').addEventListener("click",()=>{M=!M,j.setVolume(M?0:1).then(()=>c.setAttribute("data-vimeo-muted",M?"true":"false"))}),C.forEach((N)=>{N.addEventListener("click",()=>{let X=N.getAttribute("data-vimeo-lightbox-id"),P=N.querySelector("[data-vimeo-lightbox-placeholder]");O(X,P)})})}function pc(){function c(){let C=document.querySelectorAll(".testimonials_collection_item"),q=document.querySelector("[data-testimonials-next]"),k=document.querySelector("[data-testimonials-prev]"),J=document.querySelectorAll(".testimonials_person_headshot"),w=document.querySelectorAll(".testimonials_collection_message"),Q=document.querySelectorAll(".testimonials_case_item"),z=document.querySelector(".testimonials_counter_value"),j=document.querySelector(".testimonials_dynamic_value"),G=C.length;if(z)z.textContent=G;let K=()=>{if(j)j.textContent=W+1},M=Array.from(C).map((U)=>U.querySelectorAll(".testimonials_person_text")),W=0,E=()=>{return Array.from(w).map((U)=>U.textSplit||null)},H=()=>{C.forEach((U,Z)=>{if(gsap.set(U,{opacity:0,yPercent:100}),J[Z])gsap.set(J[Z],{opacity:0,yPercent:100});if(M[Z])gsap.set(M[Z],{opacity:0});if(Q[Z])gsap.set(Q[Z],{opacity:0,yPercent:100})})},A=(U)=>{let Z=C[U],N=E()[U],X=J[U],P=M[U],h=Q[U];if(!N){console.warn("Missing SplitText instance for testimonial:",Z);return}let g=gsap.timeline();if(g.to(N.lines,{yPercent:-110,opacity:0,filter:"blur(5px)",stagger:0.03,ease:"ease-secondary",duration:T}),X)g.to(X,{yPercent:-110,opacity:0,filter:"blur(5px)",ease:"ease-secondary",duration:1},"<");if(P?.length)g.to(P,{yPercent:-110,filter:"blur(5px)",opacity:0,ease:"ease-secondary",duration:T,stagger:0.015},"<");if(h)g.to(h,{yPercent:-110,filter:"blur(5px)",opacity:0,ease:"ease-secondary",duration:T},"<");return g},S=(U)=>{let Z=C[U],N=E()[U],X=J[U],P=M[U],h=Q[U];if(!N){console.warn("Missing SplitText instance for testimonial:",Z);return}let g=gsap.timeline();if(g.set(Z,{opacity:1,yPercent:0}).fromTo(N.lines,{yPercent:110,filter:"blur(5px)",opacity:0},{yPercent:0,opacity:1,filter:"blur(0px)",stagger:0.03,ease:"ease-secondary",duration:T}),X)g.fromTo(X,{yPercent:110,filter:"blur(5px)",opacity:0},{yPercent:0,filter:"blur(0px)",opacity:1,ease:"ease-secondary",duration:T},"<");if(P?.length)g.fromTo(P,{yPercent:110,filter:"blur(5px)",opacity:0},{yPercent:0,filter:"blur(0px)",opacity:1,ease:"ease-secondary",duration:T,stagger:0.03},"<");if(h)g.fromTo(h,{yPercent:110,filter:"blur(5px)",opacity:0},{yPercent:0,filter:"blur(0px)",opacity:1,ease:"ease-secondary",duration:T},"<");return g},R=(U)=>{let Z=gsap.timeline(),O=A(W);Z.add(O),Z.add(()=>{H(),W=U,S(W),K()},"-=0.9")},Y=(U)=>{let Z=C.length,O=U==="next"?(W+1)%Z:(W-1+Z)%Z;R(O)};q.addEventListener("click",()=>Y("next")),k.addEventListener("click",()=>Y("prev")),H(),S(W),K()}c()}function uc(){document.querySelectorAll(".works-list_works_link").forEach((k)=>{k.addEventListener("mouseenter",c),k.addEventListener("mouseleave",c)});function c(k){let J=k.currentTarget,w=J.querySelectorAll(".works-list_hover_bg");if(!w.length)return;let Q=J.getBoundingClientRect(),z=k.clientY-Q.top,j=Q.height,G=z<j/2,K=k.type==="mouseenter";w.forEach((M)=>{let W=G?"top":"bottom",E=K?"scaleY(1)":"scaleY(0)";M.style.transformOrigin=W,M.style.transform=E})}function C(){document.querySelectorAll("[data-filter-group]").forEach((z)=>{let j=z.querySelectorAll("[data-filter-target]"),G=250,K=Array.from(z.querySelectorAll('[data-layout-type="grid"]')).filter((R)=>!R.classList.contains("hero_works_views_btn")&&R.querySelector("[data-filter-name]")),M=Array.from(z.querySelectorAll('[data-layout-type="list"]')).filter((R)=>!R.classList.contains("hero_works_views_btn")&&R.querySelector("[data-filter-name]")),W=[],E=[];K.forEach((R)=>{let Y=R.querySelectorAll("[data-filter-name]");W.push(...Y)}),M.forEach((R)=>{let Y=R.querySelectorAll("[data-filter-name]");E.push(...Y)});let H=[];K.forEach((R)=>{let Y=R.querySelectorAll("[data-filter-name]");if(Y.length>0)H.push(J(R,Y,250))});let A=[];M.forEach((R)=>{let Y=R.querySelectorAll("[data-filter-name]");if(Y.length>0)A.push(w(R,Y,250))});let S=(R)=>{Q(j,R),H.forEach((Y,U)=>{Y.applyFilter(R)}),A.forEach((Y,U)=>{Y.applyFilter(R)})};if(j.forEach((R,Y)=>{R.addEventListener("click",()=>{let U=R.getAttribute("data-filter-target");if(R.getAttribute("data-filter-status")==="active")return;S(U)})}),[...W,...E].forEach((R)=>{R.setAttribute("data-filter-status","active"),R.setAttribute("aria-hidden","false")}),j.length>0)j[0].setAttribute("data-filter-status","active"),j[0].setAttribute("aria-pressed","true")});function J(z,j,G){let K=Array.from(j).map((O)=>({element:O,parent:O.parentNode,nextSibling:O.nextSibling,filterName:O.getAttribute("data-filter-name"),originalIndex:Array.from(O.parentNode.children).indexOf(O)})),M=!1,W="all",E=(O)=>new Promise((N)=>setTimeout(N,O)),H=()=>new Promise((O)=>requestAnimationFrame(O)),A=(O)=>{return K.filter((N)=>O==="all"||N.filterName===O)},S=()=>{K.forEach((O)=>{if(O.element.parentNode)O.element.remove()})},R=(O)=>{[...O].sort((X,P)=>X.originalIndex-P.originalIndex).forEach((X)=>{X.parent.appendChild(X.element),X.element.setAttribute("data-filter-status","not-active")})},Y=async(O)=>{let N=O.map((P)=>P.element);await H();let X=gsap.timeline();return N.forEach((P,h)=>{X.set(P,{attr:{"data-filter-status":"active","aria-hidden":"false"}},h*0.2)}),X.then()},U=async(O)=>{let N=gsap.timeline();O.forEach((X,P)=>{N.set(X,{attr:{"data-filter-status":"transition-out"}},P*0.05)}),await N.then(),await E(G)};return{applyFilter:async(O)=>{if(M||O===W)return;M=!0;try{let N=A(O),X=Array.from(j).filter((P)=>P.parentNode&&P.getAttribute("data-filter-status")==="active");if(X.length===0)R(N),await Y(N);else await U(X),S(),await H(),R(N),await H(),await Y(N);W=O,ScrollTrigger.refresh()}finally{M=!1}}}}function w(z,j,G){let K=(W,E)=>{W.setAttribute("data-filter-status",E?"active":"not-active"),W.setAttribute("aria-hidden",E?"false":"true")};return{applyFilter:(W)=>{j.forEach((E)=>{let H=W==="all"||E.getAttribute("data-filter-name")===W;if(E.getAttribute("data-filter-status")==="active")E.setAttribute("data-filter-status","transition-out"),setTimeout(()=>K(E,H),G);else setTimeout(()=>K(E,H),G)}),setTimeout(()=>{if(typeof ScrollTrigger!=="undefined")ScrollTrigger.refresh()},G+50)}}}function Q(z,j){z.forEach((G)=>{let K=G.getAttribute("data-filter-target")===j;G.setAttribute("data-filter-status",K?"active":"not-active"),G.setAttribute("aria-pressed",K?"true":"false")})}}function q(){document.querySelectorAll("[data-layout-group]").forEach(function(k){let J=k.getAttribute("data-layout-group"),w=!1;if(k.querySelectorAll(".hero_works_views_btn[data-layout-type]").forEach(function(Q){Q.addEventListener("click",function(){let z=this,j=this.getAttribute("data-layout-type");if(z.getAttribute("data-layout-status")!=="active"&&w===!1){if(w=!0,J)localStorage.setItem("layout-"+J,j);k.querySelectorAll(".hero_works_views_btn[data-layout-type]").forEach(function(G){G.setAttribute("data-layout-status","not-active")}),k.querySelectorAll('.hero_works_views_btn[data-layout-type="'+j+'"]').forEach(function(G){G.setAttribute("data-layout-status","active")}),k.querySelectorAll('[data-layout-type]:not(.hero_works_views_btn)[data-layout-status="active"]').forEach(function(G){G.setAttribute("data-layout-status","transitioning-out")}),k.querySelectorAll('[data-layout-type="'+j+'"]:not(.hero_works_views_btn)').forEach(function(G){G.setAttribute("data-layout-status","transitioning-in")}),setTimeout(function(){if(w=!1,k.querySelectorAll('[data-layout-status="transitioning-out"]').forEach(function(G){G.setAttribute("data-layout-status","not-active")}),k.querySelectorAll('[data-layout-status="transitioning-in"]').forEach(function(G){G.setAttribute("data-layout-status","active")}),typeof ScrollTrigger!=="undefined")ScrollTrigger.refresh()},600)}})}),J&&localStorage.getItem("layout-"+J)){let Q=localStorage.getItem("layout-"+J);k.querySelectorAll(".hero_works_views_btn[data-layout-type]").forEach(function(z){z.setAttribute("data-layout-status","not-active")}),k.querySelectorAll("[data-layout-type]:not(.hero_works_views_btn)").forEach(function(z){z.setAttribute("data-layout-status","not-active")}),k.querySelectorAll('.hero_works_views_btn[data-layout-type="'+Q+'"]').forEach(function(z){z.setAttribute("data-layout-status","active")}),k.querySelectorAll('[data-layout-type="'+Q+'"]:not(.hero_works_views_btn)').forEach(function(z){z.setAttribute("data-layout-status","active")})}else k.querySelectorAll(".hero_works_views_btn[data-layout-type]").forEach(function(Q){Q.setAttribute("data-layout-status","not-active")}),k.querySelectorAll("[data-layout-type]:not(.hero_works_views_btn)").forEach(function(Q){Q.setAttribute("data-layout-status","not-active")}),k.querySelectorAll('.hero_works_views_btn[data-layout-type="list"]').forEach(function(Q){Q.setAttribute("data-layout-status","active")}),k.querySelectorAll('[data-layout-type="list"]:not(.hero_works_views_btn)').forEach(function(Q){Q.setAttribute("data-layout-status","active")})})}C(),q()}function oc(){let c=null;function C(){if(cc())return function P(){};let q={progressThreshold:100,velocityMultiplier:1.5,decayRate:0.92,decayDelay:150,minVelocity:0.5,sensitivity:25,endTolerance:5},k=0,J=!1,w=null,Q=Date.now(),z=0,j=0,G=!1,K=!1,M=null,W=null,E=document.querySelector(".cta_case_link"),H=document.querySelector(".cta_bottom_dynamic");if(!E||!H)return function P(){};let A=gsap.quickTo(H,"xPercent",{duration:0.1,ease:"none"});gsap.set(H,{xPercent:-100});function S(){if(K)return;clearTimeout(w),w=setTimeout(()=>{if(!K)R()},q.decayDelay)}function R(){if(K||k<=0)return;if(k*=q.decayRate,k<0.5)k=0,A(-100);else{let P=-100+k/q.progressThreshold*100;if(A(P),!K)requestAnimationFrame(R)}}function Y(){if(G||K)return;console.log("Triggering overscroll navigation"),G=!0,X(),k=0,J=!1,gsap.to(H,{xPercent:0,duration:0.15,ease:"power2.out",onComplete:()=>{gsap.set(H,{xPercent:-100})}}),setTimeout(()=>{let P=E.getAttribute("href");if(P&&P!=="#")if(window.barba)barba.go(P);else window.location.href=P;else E.click()},150)}function U(){if(!B||K)return!1;let P=B.scroll||0,h=B.limit||0;return Math.abs(P-h)<=q.endTolerance}function Z(P){if(K||G)return;let h=Date.now(),g=Math.min(h-Q,100);if(Q=h,z=Math.abs(P/Math.max(g,1)),z>q.minVelocity){let x=Math.min(z*q.velocityMultiplier,4),v=P*x/q.sensitivity;k=Math.min(k+v,q.progressThreshold),clearTimeout(w);let t=-100+k/q.progressThreshold*100;if(A(t),S(),k>=q.progressThreshold)Y()}}function O(P){if(K)return;if(J=U(),!J&&k>0)k=0,A(-100),j=0}function N(P){if(K||G)return;if(!J)return;let h=Math.abs(P.deltaY);if(h>0)P.preventDefault(),j++,Z(h)}if(M=O.bind(this),W=N.bind(this),B)B.on("scroll",M);document.addEventListener("wheel",W,{passive:!1});function X(){if(console.log("Cleaning up overscroll navigation"),K=!0,G=!1,J=!1,k=0,B&&M)B.off("scroll",M);if(W)document.removeEventListener("wheel",W);if(clearTimeout(w),w=null,window.updateOverscrollConfig)delete window.updateOverscrollConfig;if(window.testOverscroll)delete window.testOverscroll;if(H)gsap.set(H,{xPercent:-100});M=null,W=null}return window.updateOverscrollConfig=(P)=>{if(!K)Object.assign(q,P)},window.testOverscroll=()=>{if(!K)J=!0,Z(50)},X}return c=C(),function q(){if(c)c(),c=null}}function mc(){Webflow.push(function(){let c=document.getElementById("teamCta"),C=document.getElementById("teamCollection"),q=-1;if(c&&C){let k=C.children;if(k.length>=-1)C.insertBefore(c,k[-1]);else C.appendChild(c)}})}function rc(){function c(){let q=document.querySelector(".form_wrap"),k=document.querySelector(".form_contain"),J=document.querySelector("[data-modal-btn-open]"),w=document.querySelector("[data-modal-btn-close]"),Q=document.querySelector(".form_bg");if(!q||!k||!J)return;let z=!1,j=null;o=new Lenis({content:k,wrapper:k}),gsap.set(k,{yPercent:100}),gsap.set(Q,{autoAlpha:0}),gsap.set(q,{pointerEvents:"none",autoAlpha:0});function G(){if(j)j.kill(),j=null;if(z)return;z=!0,B.stop(),o.start(),document.body.setAttribute("data-lenis-prevent","true"),document.body.classList.add("overflow-hidden"),gsap.set(q,{pointerEvents:"auto",autoAlpha:1}),j=gsap.timeline({onComplete:()=>{j=null}}),j.to(Q,{autoAlpha:1,duration:p,ease:"ease-secondary"}).to(k,{yPercent:0,duration:s,ease:"ease-secondary"},0)}function K(){if(j)j.kill(),j=null;if(!z)return;z=!1,j=gsap.timeline({onComplete:()=>{gsap.set(k,{yPercent:100}),gsap.set(Q,{autoAlpha:0}),j=null,o.scrollTo(0,{immediate:!0,lock:!0,force:!0})}}),j.to(q,{autoAlpha:0,duration:Pc,ease:"ease-secondary"}),o.stop(),B.start(),gsap.set(q,{pointerEvents:"none"}),document.body.removeAttribute("data-lenis-prevent"),document.body.classList.remove("overflow-hidden")}if(J)J.addEventListener("click",(M)=>{M.preventDefault(),G()});if(w)w.addEventListener("click",(M)=>{K()});if(Q)Q.addEventListener("click",(M)=>{K()});document.addEventListener("keydown",(M)=>{if(M.key==="Escape"&&z)K()}),k?.addEventListener("click",(M)=>{M.stopPropagation()}),window.cleanupModalLenis=function(){if(j)j.kill(),j=null;if(o)o.destroy(),o=null;z=!1}}function C(){document.querySelectorAll("[data-form-validate]").forEach((k)=>{let J=k.querySelectorAll("[data-validate] input, [data-validate] textarea"),w=k.querySelector("[data-submit]"),Q=w.querySelector('input[type="submit"]'),z=w.querySelectorAll("[data-submit-text]"),j=new Date().getTime(),G=(E)=>{let H=E.closest("[data-validate]"),A=E.getAttribute("min"),S=E.getAttribute("max"),R=E.getAttribute("type"),Y=!0;if(E.value.trim()!=="")H.classList.add("is--filled");else H.classList.remove("is--filled");if(A&&E.value.length<A)Y=!1;if(S&&E.value.length>S)Y=!1;if(R==="email"&&!/\S+@\S+\.\S+/.test(E.value))Y=!1;if(Y)H.classList.remove("is--error"),H.classList.add("is--success");else H.classList.remove("is--success"),H.classList.add("is--error");return Y},K=(E)=>{E.addEventListener("input",function(){G(E)})},M=()=>{let E=!0,H=null;if(J.forEach((A)=>{let S=G(A);if(!S&&!H)H=A;if(!S)E=!1;K(A)}),H)H.focus();return E},W=()=>{return(new Date().getTime()-j)/1000<5};w.addEventListener("click",function(){if(M()){if(W()){alert("Form submitted too quickly. Please try again.");return}w.disabled=!0,z.forEach((E)=>{E.textContent="Submitting..."}),Q.click()}}),k.addEventListener("keydown",function(E){if(E.key==="Enter"&&E.target.tagName!=="TEXTAREA"){if(E.preventDefault(),M()){if(W()){alert("Form submitted too quickly. Please try again.");return}Q.click()}}})})}c(),C()}})();
+
+//# debugId=5873384FFA872C0664756E2164756E21
